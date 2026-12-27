@@ -5,9 +5,9 @@ export default function PainelGitHub({ usuario }: { usuario: string }) {
   const [dados, setDados] = useState<Resumo | null>(null)
   useEffect(() => {
     const controle = new AbortController()
-    buscarResumo(usuario, controle.signal).then(setDados).catch(() => setDados(null))
+    buscarResumo(controle.signal).then(setDados).catch(() => setDados(null))
     return () => controle.abort()
-  }, [usuario])
+  }, [])
   if (!dados) return null // sem dados, o site continua normal
   return (
     <details className="painel">
