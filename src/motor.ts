@@ -2,6 +2,7 @@
 import { criarAurora } from './cena/aurora'
 import { quad, type Cena } from './cena/estado'
 import { dados } from './cena/graficos'
+import { abater, desenharNaves } from './cena/inimigos'
 import { montar, nome } from './cena/letreiro'
 import { personagem } from './cena/personagem'
 import { descarga, eletrico } from './cena/raios'
@@ -38,7 +39,7 @@ export function iniciar(c: HTMLCanvasElement) {
     aurora.desenhar(s.W, s.H, t)
     rede(s)
     s.ondas = s.ondas.filter((o) => (o.r += 9, o.v -= 0.015) > 0)
-    dados(s); nome(s); eletrico(s)
+    dados(s); nome(s); desenharNaves(s); eletrico(s)
 
     alvo ??= novo()
     const dx = alvo.x - s.rx, dy = alvo.y - s.ry, d = Math.hypot(dx, dy), anda = d > u * 2
@@ -62,6 +63,14 @@ export function iniciar(c: HTMLCanvasElement) {
   c.onpointermove = (e) => { s.px = e.clientX; s.py = e.clientY }
   c.onpointerdown = (e) => {
     s.px = e.clientX; s.py = e.clientY; s.ondas.push({ x: s.px, y: s.py, r: 0, v: 1 })
+    const nave = abater(s, s.px, s.py)
+    if (nave) {
+      // dispara da mão mais próxima e não sai do lugar
+      const mao = s.rx + (nave.x < s.rx ? -6 : 6) * s.u
+      for (let i = 0; i < 2; i++) descarga(mao, s.ry + s.u * 4 - s.pulo, nave.x, nave.y)
+      explode(nave.x, nave.y)
+      return
+    }
     for (let i = 0; i < 3; i++) descarga(s.rx, s.ry - s.pulo, s.px, s.py)
     if (Math.hypot(s.px - s.rx, s.py - s.ry) < s.u * 9) { vp = s.u * 1.4; s.pulo = 1; explode(s.rx, s.ry - s.u * 5) }
     else alvo = { x: s.px, y: s.py }
