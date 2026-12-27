@@ -1,3 +1,5 @@
+import type { Cena } from './estado'
+
 // arte vetorial do personagem
 const arte=(corpo: string): HTMLImageElement=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -15 24 28" width="480" height="560"><defs>'+
 '<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#33406b"/><stop offset=".5" stop-color="#151c38"/><stop offset="1" stop-color="#070a18"/></linearGradient>'+
@@ -25,3 +27,16 @@ export const tronco=arte('<path d="M-4.800-3.600Q0-4.800 4.800-3.600L3.200 1.500
 '<path d="M-3.100-8.500Q0-9 3.100-8.500L2.900-7.500Q2.200-6.900 1-7.100L0-7.700L-1-7.100Q-2.200-6.900-2.900-7.500Z" fill="url(#n)" stroke="#eaffff" stroke-width=".14"/>'+
 '<path d="M-2.600-8.400Q-1.500-8.650-.6-8.500" stroke="#fff" stroke-width=".18" fill="none" opacity=".8"/>'+
 '<path d="M-.1-7.200L-.4-6.350Q0-6.100.4-6.350" fill="none" stroke="#a96e50" stroke-width=".18"/><path d="M-.9-5.550Q0-5.700 1-5.650" fill="none" stroke="#8a4b39" stroke-width=".26" stroke-linecap="round"/>');
+
+export function personagem(s: Cena, anda: boolean) {
+  const { ctx: x, u, t, rx, ry, pulo } = s
+  const passo=anda?Math.sin(t*12):0,y=Math.sin(t*2)*.3;
+  const peca=(img: HTMLImageElement,dy: number,giro=0,ox=0,oy=0,ex=1)=>{x.save();x.translate(rx+ox*u,ry+(oy+dy)*u-pulo);x.rotate(giro);x.scale(ex,1);x.drawImage(img,(-12-ox)*u,(-15-oy)*u,24*u,28*u);x.restore()};
+  peca(capa,y,0,0,-3,1+Math.sin(t*(anda?9:2))*(anda?.09:.03));
+  peca(pernaE,Math.min(0,passo));peca(pernaD,Math.min(0,-passo));
+  peca(tronco,y);
+  const giro=anda?passo*.09:Math.sin(t*2)*.02;
+  peca(bracoE,y,pulo?.5:giro,-5,-2.5);peca(bracoD,y,pulo?-.5:giro,5,-2.5);
+  const g=(t*.45%1)*9-4.5;
+  if(Math.abs(g)<2.8){x.fillStyle='#fff';x.globalAlpha=.8;x.fillRect(rx+g*u,ry+(y-8.5)*u-pulo,.35*u,1.1*u);x.globalAlpha=1}
+}
