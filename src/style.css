@@ -1,0 +1,6 @@
+html, body, #root { margin: 0; height: 100%; overflow: hidden; background: #050718; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.painel { position: fixed; z-index: 1; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(260px, 80vw); padding: 10px 16px; background: #0b1233e6; color: #eafff7; border: 1px solid #35d9ff; border-radius: 12px; font: 14px/1.8 monospace; }
+.painel summary { cursor: pointer; text-align: center; }
+.painel i { display: block; height: 6px; background: linear-gradient(90deg, #3dffb5, #a97bff); }
+.painel a { color: #35d9ff; }
