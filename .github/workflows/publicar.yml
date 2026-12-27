@@ -2,6 +2,9 @@ name: Publicar
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '0 9 * * *' # todo dia, 6h de Brasília
+  workflow_dispatch:
 permissions:
   contents: read
   pages: write
@@ -13,6 +16,13 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r pipeline/requirements.txt
+      - run: python pipeline/coletar.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
