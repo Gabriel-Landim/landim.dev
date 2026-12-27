@@ -4,3 +4,4 @@ import App from './App'
 import './style.css'
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
+if (location.search) history.replaceState(null, '', location.pathname)
